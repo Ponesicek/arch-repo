@@ -6,7 +6,7 @@
 # keys/pgp/, whose fingerprint is also published on https://getartcraft.com/linux.
 
 pkgname=artcraft-launcher
-pkgver=0.20.3
+pkgver=0.20.4
 pkgrel=1
 pkgdesc='Install, update and launch the Craft App Suite'
 arch=('x86_64')
@@ -44,7 +44,7 @@ source=("https://github.com/storytold/craft-launcher/releases/download/v${pkgver
         "https://github.com/storytold/craft-launcher/releases/download/v${pkgver}/${_pkg}.sig")
 noextract=("${_pkg}")
 validpgpkeys=('2B76741B414AAD6CD33E631213A005C0B9D7C3ED') # ArtCraft Linux Release Signing Key
-b2sums=('2d5d1ba0e973f443bd10b14e4535315209beb10ef06f6f0709e20ff366c965ddd1e97e926fb0e8e661724a8001f996cdc9b2488d2e421ef6f06bdbcae7919ffb'
+b2sums=('3c61de53af40aef2d81dbb204267eafd247517a06ab0d3cf6171bc4f4288cc70c5d8b706ac74f2d8c43942e1fe77d722251e49ff4a98ed130e015f841680e326'
         'SKIP')
 
 prepare() {
