@@ -1,0 +1,63 @@
+# Repackages the official OpenCode (Rune) .deb from
+# https://github.com/anomalyco/opencode-rune/releases.
+# Written for this repo (no AUR base); update.sh bumps pkgver and the checksum.
+# Upstream ships only a dev channel. Its 0.0.0-dev-513 becomes 0.0.0dev.513,
+# which pacman sorts in release order and before any later 0.0.1.
+
+pkgname=opencode-rune
+pkgver=0.0.0dev.513
+pkgrel=1
+pkgdesc='OpenCode Desktop rewritten natively in Rust on the Rune GPU UI engine'
+arch=('x86_64')
+url='https://github.com/anomalyco/opencode-rune'
+license=('MIT')
+# The .deb's Depends, mapped to Arch names, plus what the binary dlopens
+# (Vulkan, xcb, Xcursor, Xi, xkbcommon-x11) instead of linking.
+depends=(
+  alsa-lib
+  fontconfig
+  gcc-libs
+  glibc
+  hicolor-icon-theme
+  libx11
+  libxcb
+  libxcursor
+  libxi
+  libxkbcommon
+  libxkbcommon-x11
+  vulkan-icd-loader
+  wayland
+)
+optdepends=(
+  'opencode: use your own opencode CLI instead of the bundled one'
+  'vulkan-driver: GPU rendering'
+  'xdg-utils: open links and files in other apps'
+)
+options=('!strip' '!debug')
+_ver=${pkgver/dev./-dev-}
+_deb="OpenCode-Rune-${_ver}-linux-x64.deb"
+source=("https://github.com/anomalyco/opencode-rune/releases/download/v${_ver}/${_deb}")
+noextract=("${_deb}")
+# Checked by update.sh against both Anomaly's release feed and GitHub's own
+# digest of the asset. Linux packages are unsigned upstream.
+sha256sums=('9a4d42cae14eb7a9cef9bf6bd77395ba8454c511f9cd09521888ffb9481d4d28')
+
+prepare() {
+  rm -rf deb
+  mkdir deb
+  bsdtar -xOf "${_deb}" 'data.tar.*' | bsdtar -xf - -C deb
+}
+
+package() {
+  cp -a deb/usr "${pkgdir}/"
+
+  install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}" \
+    deb/usr/share/doc/opencode-rune/{LICENSE,THIRD_PARTY_NOTICES.md}
+  rm -rf "${pkgdir}/usr/share/doc"
+
+  # Not carried over from postinst: the AppArmor profile for the browser
+  # engine sidecar (Arch doesn't enable AppArmor by default and allows
+  # unprivileged user namespaces). The in-app updater stays off by itself: it
+  # only runs for an AppImage or a dpkg/rpm-registered install.
+  rm -f "${pkgdir}/usr/share/opencode-rune/apparmor-profile"
+}

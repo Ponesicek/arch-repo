@@ -15,6 +15,7 @@ you ever seeing the PKGBUILD.
 | `ardia` | [Ardia](https://ardia.dev/) ([GitHub](https://github.com/ardia-browser/ardia)) | Upstream's official `.deb`, repackaged here (no AUR base, so no review PRs) |
 | `itch` | [itch](https://itch.io/app) ([GitHub](https://github.com/itchio/itch)) | Upstream's official tarball, repackaged here from [AUR `itch-bin`](https://aur.archlinux.org/packages/itch-bin) with self-update turned off (not tracked against the AUR, so no review PRs) |
 | `doop` | [doop](https://doop.design) ([GitHub](https://github.com/doop-design/doop)) | Built here from upstream's desktop release tag, with self-update turned off (not tracked against the AUR's `doop-bin`, so no review PRs) |
+| `opencode-rune` | [OpenCode (Rune)](https://github.com/anomalyco/opencode-rune) | Upstream's official `.deb`, repackaged here (no AUR base, so no review PRs) |
 
 `orca-ide` is not `extra/orca`, which is GNOME's screen reader. Its updater
 checks GitHub's latest stable release and verifies the `.deb` against the
@@ -93,6 +94,17 @@ patches `updates_enabled()` to return false, so the shell never downloads
 upstream's `.deb` from its signed update feed. The patch must match exactly
 once, and a release that changes that code fails to build. The AUR's `doop-bin`
 repackages the `.deb` instead and keeps that updater on.
+
+`opencode-rune` follows the dev channel on Anomaly's release service, the only
+channel upstream ships. `0.0.0-dev-513` becomes pkgver `0.0.0dev.513`. The
+SHA-256 the service lists for the `linux-x64-deb` target must match the digest
+GitHub recorded for the same file on the mirrored `v0.0.0-dev-<n>` release.
+Linux packages are unsigned upstream, so this relies on HTTPS to those two
+hosts. The app's updater only runs for an AppImage or a dpkg/rpm-registered
+install, so on Arch it stays off without a patch. The package bundles its own
+`opencode-cli`, but the app prefers an `opencode` on your `PATH`. It leaves out
+the AppArmor profile for the browser engine sidecar, which the app downloads
+on first use.
 
 ## How it keeps updates safe
 
@@ -293,4 +305,5 @@ paper-desktop/                 PKGBUILD repackaging the upstream .deb, update.sh
                                keys/<fingerprint>.asc ToDesktop APT key
 itch/                          PKGBUILD repackaging the upstream tarball with
                                self-update patched out, update.sh
+opencode-rune/                 PKGBUILD repackaging the upstream .deb, update.sh
 ```
