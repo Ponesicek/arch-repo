@@ -2,7 +2,7 @@
 # Written for this repo (no AUR base); update.sh bumps pkgver and checksums.
 
 pkgname=orca-ide
-pkgver=1.4.288
+pkgver=1.4.290
 pkgrel=1
 pkgdesc='Orca agent development environment: run coding agents in parallel git worktrees'
 arch=('x86_64')
@@ -34,7 +34,7 @@ options=('!strip' '!debug')
 source=("https://github.com/stablyai/orca/releases/download/v${pkgver}/orca-ide_${pkgver}_amd64.deb"
         "orca-ide-LICENSE-${pkgver}::https://raw.githubusercontent.com/stablyai/orca/v${pkgver}/LICENSE")
 noextract=("orca-ide_${pkgver}_amd64.deb")
-b2sums=('31c3b23b60cb2863fc60c8a58141b3f1f972bd73d32db07bc5dab65b0ed43e4d61e4a1d7e1918ae350619798e5c2569ad4bf6235e76584d712142c78cbe3dfa5'
+b2sums=('cf9e20fc39ed9b9734fdca59ff737564e3540c4f373694079dee3556a27a20c0aaf8c09ac559ef00b57766061364c3da8984f7506af6ef40d80533f201986d8e'
         'fdce4a5f4313d37ca3f4a68dc9c31a242cd7f0fb7eae5a9764b9ca79b9316d328d2374154443338f9addc9134490c95fd1973c79c307d5f228f0f37dd6e3fa45')
 
 prepare() {
