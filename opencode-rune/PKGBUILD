@@ -5,7 +5,7 @@
 # which pacman sorts in release order and before any later 0.0.1.
 
 pkgname=opencode-rune
-pkgver=0.0.0dev.551
+pkgver=0.0.0dev.555
 pkgrel=1
 pkgdesc='OpenCode Desktop rewritten natively in Rust on the Rune GPU UI engine'
 arch=('x86_64')
@@ -40,7 +40,7 @@ source=("https://github.com/anomalyco/opencode-rune/releases/download/v${_ver}/$
 noextract=("${_deb}")
 # Checked by update.sh against both Anomaly's release feed and GitHub's own
 # digest of the asset. Linux packages are unsigned upstream.
-sha256sums=('3da5d98f21c886fea2b7cd4bf90914ad25452be2354fc9d433551ca5e6948902')
+sha256sums=('8d9552e50bad87a8ffa181419e1aee3820f6b71893540a028ab4af7591f444a5')
 
 prepare() {
   rm -rf deb
