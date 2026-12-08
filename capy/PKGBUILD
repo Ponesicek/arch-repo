@@ -2,7 +2,7 @@
 # Written for this repo (no AUR base); update.sh bumps pkgver and checksums.
 
 pkgname=capy
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='Capy desktop app: run coding agents in the cloud'
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=('libappindicator-gtk3: tray icon')
 options=('!strip' '!debug')
 source=("https://downloads.capy.ai/stable/capy-${pkgver}-amd64.deb")
 noextract=("capy-${pkgver}-amd64.deb")
-b2sums=('bfa242275785ad127db42b325d2cd00e017f21916112ce5b033482d7873ae323cf6910f0f6846b365ad067054ba7310b844c1adc958101eee2add919b882cfa4')
+b2sums=('ea0ed62d28e9566bcfa86726e8d9e5f33f9a0add437079fd87a1cefb986eda86b294af4dc93340a119f8fd1c3e4c742210963b1349e93e055c86efd79f2f6fe2')
 
 prepare() {
   rm -rf deb
