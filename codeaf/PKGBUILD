@@ -3,7 +3,7 @@
 # and the checksums.
 
 pkgname=codeaf
-pkgver=0.8.4
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Open-source software factory for open models: coding agents in your terminal'
 arch=('x86_64')
@@ -15,11 +15,11 @@ options=('!lto' '!debug')
 # Every codeaf embeds furrow, upstream's prebuilt sandbox helper. Its release and
 # sha256 come from internal/furrowbin/pin.json at the tag; update.sh copies them
 # here, and the build checks the pin again before embedding it.
-_furrow_tag=v0.1.0
+_furrow_tag=v0.3.7
 source=("git+https://github.com/Agent-Field/CodeAF.git#tag=v${pkgver}"
         "furrow-${_furrow_tag}-linux-amd64::https://github.com/Agent-Field/furrow/releases/download/${_furrow_tag}/furrow-linux-amd64")
-sha256sums=('fb929259fb295ba6e954b20b0bc1c8e6d33817707274711f0bf22216a701d61f'
-            'c7f87ede6f352aad05d3aea42517eac9c86609adeb625187286411492663e2b4')
+sha256sums=('1c123f7261c5940baf353adf895ea3fa843db917c7684d0ff0c81db0457531c9'
+            '63fc4edf565576a7d767606441b8daa15a66d126a9508002c47ddacc9a6dccbf')
 
 prepare() {
   cd CodeAF
