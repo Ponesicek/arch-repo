@@ -16,6 +16,7 @@ you ever seeing the PKGBUILD.
 | `itch` | [itch](https://itch.io/app) ([GitHub](https://github.com/itchio/itch)) | Upstream's official tarball, repackaged here from [AUR `itch-bin`](https://aur.archlinux.org/packages/itch-bin) with self-update turned off (not tracked against the AUR, so no review PRs) |
 | `doop` | [doop](https://doop.design) ([GitHub](https://github.com/doop-design/doop)) | Built here from upstream's desktop release tag, with self-update turned off (not tracked against the AUR's `doop-bin`, so no review PRs) |
 | `opencode-rune` | [OpenCode (Rune)](https://github.com/anomalyco/opencode-rune) | Upstream's official `.deb`, repackaged here (no AUR base, so no review PRs) |
+| `infisical` | [Infisical CLI](https://infisical.com/docs/cli/overview) ([GitHub](https://github.com/Infisical/cli)) | Upstream's official release tarball, repackaged here after reading [AUR `infisical-bin`](https://aur.archlinux.org/packages/infisical-bin) (not tracked against the AUR, so no review PRs) |
 
 `orca-ide` is not `extra/orca`, which is GNOME's screen reader. Its updater
 checks GitHub's latest stable release and verifies the `.deb` against the
@@ -105,6 +106,17 @@ install, so on Arch it stays off without a patch. The package bundles its own
 `opencode-cli`, but the app prefers an `opencode` on your `PATH`. It leaves out
 the AppArmor profile for the browser engine sidecar, which the app downloads
 on first use.
+
+`infisical` follows the Infisical CLI's latest GitHub release. The SHA-256 of
+the tarball must match both the release's `checksums.txt`, which upstream's
+GoReleaser build writes, and the digest GitHub recorded for the asset.
+Infisical publishes no signature, so this relies on HTTPS to GitHub. The
+binary is statically linked. The CLI doesn't update itself: it only prints a
+notice when a newer release exists (`INFISICAL_DISABLE_UPDATE_CHECK=1` turns
+the check off). The AUR's `infisical-bin` isn't tracked, because GoReleaser
+regenerates it on every release with the version written into the source URLs,
+which would open a review PR each time. The package conflicts with
+`infisical-bin`, so installing it replaces an AUR copy.
 
 ## How it keeps updates safe
 
@@ -306,4 +318,5 @@ paper-desktop/                 PKGBUILD repackaging the upstream .deb, update.sh
 itch/                          PKGBUILD repackaging the upstream tarball with
                                self-update patched out, update.sh
 opencode-rune/                 PKGBUILD repackaging the upstream .deb, update.sh
+infisical/                     PKGBUILD repackaging the upstream tarball, update.sh
 ```
