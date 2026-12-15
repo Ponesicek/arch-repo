@@ -17,6 +17,7 @@ you ever seeing the PKGBUILD.
 | `doop` | [doop](https://doop.design) ([GitHub](https://github.com/doop-design/doop)) | Built here from upstream's desktop release tag, with self-update turned off (not tracked against the AUR's `doop-bin`, so no review PRs) |
 | `opencode-rune` | [OpenCode (Rune)](https://github.com/anomalyco/opencode-rune) | Upstream's official `.deb`, repackaged here (no AUR base, so no review PRs) |
 | `infisical` | [Infisical CLI](https://infisical.com/docs/cli/overview) ([GitHub](https://github.com/Infisical/cli)) | Upstream's official release tarball, repackaged here after reading [AUR `infisical-bin`](https://aur.archlinux.org/packages/infisical-bin) (not tracked against the AUR, so no review PRs) |
+| `bitwarden-cli-bin` | [Bitwarden CLI](https://bitwarden.com/help/cli/) ([GitHub](https://github.com/bitwarden/clients)) | Upstream's prebuilt OSS executable, repackaged here after reading [AUR `bitwarden-cli-bin`](https://aur.archlinux.org/packages/bitwarden-cli-bin) (not tracked against the AUR, so no review PRs) |
 
 `orca-ide` is not `extra/orca`, which is GNOME's screen reader. Its updater
 checks GitHub's latest stable release and verifies the `.deb` against the
@@ -117,6 +118,19 @@ the check off). The AUR's `infisical-bin` isn't tracked, because GoReleaser
 regenerates it on every release with the version written into the source URLs,
 which would open a review PR each time. The package conflicts with
 `infisical-bin`, so installing it replaces an AUR copy.
+
+`bitwarden-cli-bin` follows the newest stable `cli-v*` release of Bitwarden's
+`clients` monorepo and checks the zip against the SHA-256 GitHub recorded for
+it. Bitwarden publishes no signature or checksum file for it, so this relies
+on HTTPS to GitHub. It ships the GPL-only `bw-oss` build, which has the whole
+Password Manager CLI but not `bw sm` (Secrets Manager) or `device-approval`.
+Those are under the Bitwarden License and only in the `bw-bit` build, which
+the AUR package ships. It isn't named `bitwarden-cli`, because
+`extra/bitwarden-cli` exists and lags upstream by months, and `extra` comes
+first in pacman.conf, so it would shadow a package of the same name here. It
+provides and conflicts with `bitwarden-cli`. `bw` is a Node single-executable
+bundle, so the package is built with `!strip`. `bw update` only prints a
+download link, and the CLI never replaces itself.
 
 ## How it keeps updates safe
 
@@ -319,4 +333,5 @@ itch/                          PKGBUILD repackaging the upstream tarball with
                                self-update patched out, update.sh
 opencode-rune/                 PKGBUILD repackaging the upstream .deb, update.sh
 infisical/                     PKGBUILD repackaging the upstream tarball, update.sh
+bitwarden-cli-bin/             PKGBUILD repackaging the upstream OSS executable, update.sh
 ```

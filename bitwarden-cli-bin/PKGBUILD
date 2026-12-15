@@ -1,0 +1,38 @@
+# Repackages Bitwarden's prebuilt Password Manager CLI from
+# https://github.com/bitwarden/clients/releases (the cli-v* releases).
+# Written for this repo after reading the AUR's bitwarden-cli-bin, which ships
+# the non-OSS "bit" build; this one ships the GPL-only "oss" build, the same
+# feature set extra/bitwarden-cli builds from source. It isn't tracked against
+# the AUR; update.sh bumps pkgver and the checksum.
+#
+# extra/bitwarden-cli lags upstream, and a package of that name here would be
+# shadowed by extra (listed first in pacman.conf), so this one is named -bin.
+
+pkgname=bitwarden-cli-bin
+pkgver=2026.11.2
+pkgrel=1
+pkgdesc='The Bitwarden command line vault (upstream OSS build)'
+arch=('x86_64')
+url='https://bitwarden.com/help/cli/'
+license=('GPL-3.0-only')
+depends=(glibc libgcc libstdc++)
+provides=("bitwarden-cli=${pkgver}")
+conflicts=(bitwarden-cli)
+# bw is a Node single-executable bundle: stripping it removes the embedded app.
+options=('!strip' '!debug')
+source=("https://github.com/bitwarden/clients/releases/download/cli-v${pkgver}/bw-oss-linux-${pkgver}.zip")
+sha256sums=('c03ed7f6612a39e9850b53db9154358e301679a162b06f31acd428be3fa6bd88')
+
+build() {
+  # bw writes its data.json on every start; keep that out of the build user's home.
+  BITWARDENCLI_APPDATA_DIR="${srcdir}/appdata" ./bw completion --shell zsh > _bw
+}
+
+check() {
+  [[ "$(BITWARDENCLI_APPDATA_DIR="${srcdir}/appdata" ./bw --version)" == "${pkgver}" ]]
+}
+
+package() {
+  install -Dm755 bw -t "${pkgdir}/usr/bin"
+  install -Dm644 _bw -t "${pkgdir}/usr/share/zsh/site-functions"
+}
