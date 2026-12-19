@@ -5,7 +5,7 @@
 # the same scheme as upstream's own PKGBUILD in scripts/linux/arch/.
 
 pkgname=ardia
-pkgver=0.2.52nightly.8
+pkgver=0.2.52nightly.9
 pkgrel=1
 pkgdesc="Chromium-based browser with Arc's sidebar and Dia's polish"
 arch=('x86_64')
@@ -53,7 +53,7 @@ source=("https://github.com/ardia-browser/ardia/releases/download/v${_ver}/${_de
 noextract=("${_deb}")
 # Checked by update.sh against the release's .sha256 file and GitHub's own
 # digest of the asset. Ardia publishes no signature.
-sha256sums=('490b9832f3fb53213dde8f8a3709dbac0aa50f904f5617e098c134613053b248')
+sha256sums=('92e00d847b43e62b4c8b22aba93cfa3975decf15585087cfbc11df507dd906c5')
 
 prepare() {
   rm -rf deb
