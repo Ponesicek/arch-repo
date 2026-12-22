@@ -5,7 +5,7 @@
 # tracked against the AUR; update.sh bumps pkgver and the checksum.
 
 pkgname=infisical
-pkgver=0.46.3
+pkgver=0.46.4
 pkgrel=1
 pkgdesc='The official Infisical CLI: secrets, certificates and access management from the terminal'
 arch=('x86_64')
@@ -14,7 +14,7 @@ license=('MIT')
 conflicts=(infisical-bin)
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Infisical/cli/releases/download/v${pkgver}/cli_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('02796ba189f44a26d5cbbcb8e00839db1a81201a560c5cc6d1447e9627026c02')
+sha256sums=('552379d791af8b1ee1857caeaaddca2ec562ca0b1e20590608b7fdbbf9cca269')
 
 package() {
   install -Dm755 infisical -t "${pkgdir}/usr/bin"
