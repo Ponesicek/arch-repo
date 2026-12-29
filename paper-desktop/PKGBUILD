@@ -3,8 +3,8 @@
 # checksum.
 
 pkgname=paper-desktop
-pkgver=0.5.20
-_build=261216k8c31fnyo
+pkgver=0.5.21
+_build=261221jw92c2zhw
 pkgrel=1
 pkgdesc='Paper desktop app: design canvas built on HTML and CSS'
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=("https://download.todesktop.com/2601167vjw8xe/${_deb}")
 noextract=("${_deb}")
 # Taken from Paper's APT repository, whose index is signed by ToDesktop's key
 # (see update.sh and keys/).
-sha256sums=('81f3c2a4666597cbff7280db91e7908ab720d1fbc0220c2e50a30d5f515b58e2')
+sha256sums=('84c10e5aaee156a0220d8e151d6fbd2c85c8baf4fc18e8263bf19861cbf7923b')
 
 prepare() {
   rm -rf deb
